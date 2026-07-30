@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ALL PDFs AI is a private workspace for everyday PDF jobs and AI document assistance."
+    />
+    <title>ALL PDFs AI — Every PDF task, made intelligent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="ALL PDFs AI home">
+          <img class="brand-mark" src="./assets/all-pdfs-ai-mark.svg" alt="" />
+          ALL PDFs AI
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#tools">Tools</a>
+          <a href="#ai-suite">AI suite</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+        <button class="header-action" data-scroll-to="upload-zone">Start a task <span>↗</span></button>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> Every PDF task, made intelligent</p>
+            <h1 id="hero-title">One place for <em>all your PDFs.</em></h1>
+            <p class="hero-description">
+              Transform, organise, and understand documents in one private workspace.
+              Smart when you need it. Private by default.
+            </p>
+            <div class="hero-points" aria-label="Benefits">
+              <span><b>01</b> Simple tools</span>
+              <span><b>02</b> AI assistance</span>
+              <span><b>03</b> Your files stay yours</span>
+            </div>
+          </div>
+
+          <div class="workspace-card" id="upload-zone">
+            <div class="workspace-topline">
+              <span class="live-dot"></span>
+              <span>New workspace</span>
+              <span class="session-only">Session only</span>
+            </div>
+            <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Select PDF files">
+              <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden />
+              <div class="upload-orbit" aria-hidden="true"><span>↑</span></div>
+              <h2>Drop PDFs here</h2>
+              <p>or <button id="browse-button" class="text-button" type="button">browse from your device</button></p>
+              <small>PDF files · up to 100 MB each</small>
+            </div>
+            <div class="workspace-footer">
+              <span class="lock">⌁</span> Files are handled for this task only
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-strip" aria-label="Popular actions">
+          <p>Start with a common task</p>
+          <div class="quick-actions">
+            <button class="quick-action" data-tool="merge"><span class="tool-icon merge-icon">⊞</span> Merge PDFs</button>
+            <button class="quick-action" data-tool="compress"><span class="tool-icon compress-icon">↓</span> Compress</button>
+            <button class="quick-action" data-tool="convert"><span class="tool-icon convert-icon">⇄</span> Convert</button>
+            <button class="quick-action" data-tool="ask"><span class="tool-icon ask-icon">✦</span> Ask your PDF</button>
+          </div>
+        </section>
+
+        <section class="workbench hidden" id="workbench" aria-live="polite">
+          <div class="workbench-heading">
+            <p class="eyebrow"><span></span> Your active task</p>
+            <h2 id="workbench-title">Prepare your files</h2>
+          </div>
+          <div class="workbench-layout">
+            <div class="file-list" id="file-list"></div>
+            <aside class="task-panel">
+              <label for="task-select">What would you like to do?</label>
+              <select id="task-select">
+                <option value="merge">Merge PDFs</option>
+                <option value="split">Split PDF</option>
+                <option value="compress">Compress PDF</option>
+                <option value="convert">Convert PDF</option>
+                <option value="watermark">Watermark PDF</option>
+                <option value="protect">Protect PDF</option>
+                <option value="ask">Ask your PDF</option>
+                <option value="summarize">Summarise PDF</option>
+                <option value="extract">Extract key data</option>
+              </select>
+              <p class="task-description" id="task-description"></p>
+              <div class="tool-options" id="tool-options"></div>
+              <button class="primary-button" id="process-button" type="button">Continue <span>→</span></button>
+              <p class="process-status" id="process-status" aria-live="polite"></p>
+              <div class="ai-result hidden" id="ai-result" aria-live="polite"></div>
+              <p class="task-note">This workspace disappears when you close or refresh this page.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="tools-section" id="tools" aria-labelledby="tools-title">
+          <div class="section-intro">
+            <p class="eyebrow"><span></span> Everyday essentials</p>
+            <h2 id="tools-title">The PDF work, handled.</h2>
+            <p>Pick a tool, add your file, and stay in flow.</p>
+          </div>
+          <div class="tool-grid">
+            <button class="tool-card featured" data-tool="merge">
+              <span class="card-number">01</span><span class="tool-glyph">⊞</span>
+              <strong>Merge</strong><small>Bring documents together</small><span class="arrow">↗</span>
+            </button>
+            <button class="tool-card featured" data-tool="split">
+              <span class="card-number">02</span><span class="tool-glyph">⌇</span>
+              <strong>Split</strong><small>Separate the pages you need</small><span class="arrow">↗</span>
+            </button>
+            <button class="tool-card featured" data-tool="compress">
+              <span class="card-number">03</span><span class="tool-glyph">↙</span>
+              <strong>Compress</strong><small>Make files lighter</small><span class="arrow">↗</span>
+            </button>
+            <button class="tool-card featured" data-tool="convert">
+              <span class="card-number">04</span><span class="tool-glyph">⇄</span>
+              <strong>Convert</strong><small>Turn PDF pages into images</small><span class="arrow">↗</span>
+            </button>
+            <button class="tool-card featured" data-tool="watermark">
+              <span class="card-number">05</span><span class="tool-glyph">⌁</span>
+              <strong>Watermark</strong><small>Make it recognisably yours</small><span class="arrow">↗</span>
+            </button>
+            <button class="tool-card featured" data-tool="protect">
+              <span class="card-number">06</span><span class="tool-glyph">◇</span>
+              <strong>Protect</strong><small>Add a layer of control</small><span class="arrow">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="ai-section" id="ai-suite" aria-labelledby="ai-title">
+          <div class="ai-panel">
+            <div class="ai-copy">
+              <p class="eyebrow light"><span></span> The considered extra</p>
+              <h2 id="ai-title">Less reading.<br /><em>More knowing.</em></h2>
+              <p>Bring a long document into focus with a helping hand when you need it.</p>
+              <button class="light-button" data-tool="ask">Explore AI tools <span>→</span></button>
+            </div>
+            <div class="ai-tools">
+              <button class="ai-tool-card" data-tool="ask">
+                <span>✦</span><strong>Ask your PDF</strong><p>Find an answer without the hunt.</p><i>→</i>
+              </button>
+              <button class="ai-tool-card" data-tool="summarize">
+                <span>≡</span><strong>Summarise</strong><p>Get the useful version, fast.</p><i>→</i>
+              </button>
+              <button class="ai-tool-card" data-tool="extract">
+                <span>⌘</span><strong>Extract details</strong><p>Pull dates, amounts, and actions.</p><i>→</i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
+          <div class="privacy-mark">◒</div>
+          <div>
+            <p class="eyebrow"><span></span> Privacy by default</p>
+            <h2 id="privacy-title">No account. No archive.<br />No loose ends.</h2>
+          </div>
+          <p class="privacy-copy">Your documents exist only for the work you’re doing right now. We don’t keep a history, store files in the cloud, or create share links.</p>
+        </section>
+      </main>
+
+      <footer>
+        <a class="brand" href="#top"><img class="brand-mark" src="./assets/all-pdfs-ai-mark.svg" alt="" /> ALL PDFs AI</a>
+        <p>Every PDF task, made intelligent.</p>
+        <span>© <span id="year"></span></span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
